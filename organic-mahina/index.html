@@ -43,6 +43,14 @@
   .manifest small{font-size:calc(var(--u)*1.1);letter-spacing:.12em;text-transform:uppercase;line-height:1}
   .manifest .d{display:grid;place-items:center;border-left:calc(var(--u)*.25) solid currentColor}
   .manifest svg{width:calc(var(--u)*3.4)}
+  .manifest button{all:unset;cursor:pointer;box-sizing:border-box}
+  .manifest .t{grid-column:1;grid-row:1}
+  .manifest .d{grid-column:2;grid-row:1;display:grid;place-items:center;border-left:calc(var(--u)*.25) solid currentColor}
+  .manifest .mail,.manifest .done{display:none}
+  .manifest.open #mfOpen{display:none} .manifest.open .mail{display:flex}
+  .manifest.sent #mfOpen,.manifest.sent .mail{display:none} .manifest.sent .done{display:flex}
+  .manifest input[type=email]{all:unset;box-sizing:border-box;width:86%;font:inherit;font-size:calc(var(--u)*1.6);
+            border-bottom:calc(var(--u)*.2) solid currentColor;padding:calc(var(--u)*.4) 0;text-align:center}
   .manifest:hover{background:#f1f7ef}
 
   body.show-grid .cell{outline:1px solid rgba(255,0,80,.6)}
@@ -53,11 +61,28 @@
 <main class="page">
   <div class="cell glass"><img src="glass.webp" alt="Стеклянная рамка с розами"></div>
   <div class="cell avatar"><canvas id="c" aria-label="Человечек в стеклянном шарике: следит за курсором, шар можно крутить"></canvas></div>
-  <a class="cell manifest" href="#" title="Скачать манифест"><span class="t"><b>МАНИФЕСТ</b><small>форма № 1 · скачать</small></span><span class="d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v12M6.5 9.5 12 15l5.5-5.5M4 20h16"/></svg></span></a>
+  <form class="cell manifest" id="mf" action="https://formsubmit.co/digital.mahina@gmail.com" method="POST">
+    <input type="hidden" name="_subject" value="Organic Mahina: запрос манифеста">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_autoresponse" value="Спасибо за интерес! Манифест Organic Mahina (форма № 1): https://digitalmahina.github.io/organic-mahina/manifest.pdf — Живи Андр">
+    <input type="hidden" name="_next" value="https://digitalmahina.github.io/organic-mahina/?sent=1">
+    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+    <button type="button" class="t" id="mfOpen"><b>МАНИФЕСТ</b><small>форма № 1 · скачать</small></button>
+    <label class="t mail"><small>ваш e-mail</small><input type="email" name="email" required placeholder="name@mail.com" autocomplete="email"></label>
+    <span class="t done"><b>ОТПРАВЛЕН</b><small>проверьте почту</small></span>
+    <button type="submit" class="d" aria-label="Отправить манифест на почту"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v12M6.5 9.5 12 15l5.5-5.5M4 20h16"/></svg></button>
+  </form>
   <div class="cell hands"><img src="hands.webp" alt="Рукопожатие"></div>
   <div class="cell foil"><img src="foil.webp" alt="Живи Андр — художник-оформитель эпохи квантовых машин"></div>
 </main>
 <script>if(location.search.includes('grid'))document.body.classList.add('show-grid')</script>
+<script>
+  const mf=document.getElementById('mf'), em=mf.querySelector('input[type=email]');
+  const open=()=>{mf.classList.add('open');em.focus()};
+  document.getElementById('mfOpen').onclick=open;
+  mf.addEventListener('submit',e=>{ if(!mf.classList.contains('open')){e.preventDefault();open();} });
+  if(location.search.includes('sent'))mf.classList.add('sent');
+</script>
 <script src="ball.js"></script>
 </body>
 </html>
