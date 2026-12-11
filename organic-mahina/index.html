@@ -34,6 +34,17 @@
   .manifest{grid-column:3 / 5;  grid-row:7 / 9}
   .hands   {grid-column:5 / 7;  grid-row:7 / 9}
   .foil    {grid-column:7 / 13; grid-row:1 / 9}
+  .filled{background:none;outline:none}
+  .foil img{object-position:right center}
+  .hands{background:#a8d5a1;outline:none;padding:calc(var(--u)*1.5)}
+  .manifest{background:#fff;outline:none;border:calc(var(--u)*.25) solid #1d1d1d;border-radius:calc(var(--u)*.6);
+            display:grid;grid-template-columns:1fr auto;align-items:stretch;color:#1d1d1d;text-decoration:none;padding:0}
+  .manifest .t{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:calc(var(--u)*1)}
+  .manifest b{font-size:calc(var(--u)*3);letter-spacing:.12em;font-weight:700}
+  .manifest small{font-size:calc(var(--u)*1.2);letter-spacing:.14em;text-transform:uppercase}
+  .manifest .d{display:grid;place-items:center;border-left:calc(var(--u)*.25) solid #1d1d1d;padding:0 calc(var(--u)*1.5)}
+  .manifest svg{width:calc(var(--u)*3.2);height:auto}
+  .manifest:hover{background:#f1f7ef}
   /* Показать сетку: добавь ?grid к адресу */
   body.show-grid .page{background:
      repeating-linear-gradient(90deg,rgba(255,0,80,.06) 0 calc((100% - 11*var(--gap))/12), transparent 0 calc((100% - 11*var(--gap))/12 + var(--gap)));
@@ -45,11 +56,11 @@
 </head>
 <body>
 <main class="page">
-  <div class="cell glass">1 · стеклянная рамка с розами</div>
+  <div class="cell glass filled"><img src="glass.webp" alt="Стеклянная рамка с розами"></div>
   <div class="cell avatar"><canvas id="c" aria-label="Человечек в стеклянном шарике: следит за курсором, шар можно крутить"></canvas></div>
-  <a class="cell manifest" href="#">2 · Манифест · форма № 1 · скачать</a>
-  <div class="cell hands">3 · рукопожатие</div>
-  <div class="cell foil">4 · фольга с портретом</div>
+  <a class="cell manifest" href="#" title="Скачать манифест"><span class="t"><b>МАНИФЕСТ</b><small>форма № 1 · скачать</small></span><span class="d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v12M6.5 9.5 12 15l5.5-5.5M4 20h16"/></svg></span></a>
+  <div class="cell hands"><img src="hands.webp" alt="Рукопожатие"></div>
+  <div class="cell foil filled"><img src="foil.webp" alt="Живи Андр — художник-оформитель эпохи квантовых машин"></div>
 </main>
 <script>if(location.search.includes('grid'))document.body.classList.add('show-grid')</script>
 <script src="ball.js"></script>
