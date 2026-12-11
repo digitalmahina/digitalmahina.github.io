@@ -61,15 +61,11 @@
 <main class="page">
   <div class="cell glass"><img src="glass.webp" alt="Стеклянная рамка с розами"></div>
   <div class="cell avatar"><canvas id="c" aria-label="Человечек в стеклянном шарике: следит за курсором, шар можно крутить"></canvas></div>
-  <form class="cell manifest" id="mf" action="https://formsubmit.co/digital.mahina@gmail.com" method="POST">
-    <input type="hidden" name="_subject" value="Organic Mahina: запрос манифеста">
-    <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="_autoresponse" value="Спасибо за интерес! Манифест Organic Mahina (форма № 1): https://digitalmahina.github.io/organic-mahina/manifest.pdf — Живи Андр">
-    <input type="hidden" name="_next" value="https://digitalmahina.github.io/organic-mahina/?sent=1">
-    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+  <form class="cell manifest" id="mf" action="https://script.google.com/macros/s/AKfycbw8345u2rGtmIfZRH7z1o8Zggd5hwryuVdzLZZz2cCRwfLzqCN3Hp8nWCRrYMjqKl9Y/exec" method="POST">
+    <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
     <button type="button" class="t" id="mfOpen"><b>МАНИФЕСТ</b><small>форма № 1 · скачать</small></button>
-    <label class="t mail"><small>ваш e-mail</small><input type="email" name="email" required placeholder="name@mail.com" autocomplete="email"></label>
-    <span class="t done"><b>ОТПРАВЛЕН</b><small>проверьте почту</small></span>
+    <label class="t mail"><small>ваш e-mail</small><input type="email" name="email" placeholder="name@mail.com" autocomplete="email"></label>
+    <span class="t done"><b>СПАСИБО</b><small>манифест придёт на почту</small></span>
     <button type="submit" class="d" aria-label="Отправить манифест на почту"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v12M6.5 9.5 12 15l5.5-5.5M4 20h16"/></svg></button>
   </form>
   <div class="cell hands"><img src="hands.webp" alt="Рукопожатие"></div>
@@ -80,7 +76,9 @@
   const mf=document.getElementById('mf'), em=mf.querySelector('input[type=email]');
   const open=()=>{mf.classList.add('open');em.focus()};
   document.getElementById('mfOpen').onclick=open;
-  mf.addEventListener('submit',e=>{ if(!mf.classList.contains('open')){e.preventDefault();open();} });
+  mf.addEventListener('submit',e=>{e.preventDefault(); if(!mf.classList.contains('open')){open();return} if(!em.checkValidity()||!em.value){em.reportValidity();em.focus();return}
+    fetch(mf.action,{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(mf))})
+      .finally(()=>{mf.classList.remove('open');mf.classList.add('sent')}); });
   if(location.search.includes('sent'))mf.classList.add('sent');
 </script>
 <script src="ball.js"></script>
