@@ -5,62 +5,57 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Organic Mahina — Живи Андр</title>
 <style>
-  /* Модульная сетка: 12 колонок × 8 рядов, базовый шаг 8 px, поля = 2 гаттера */
+  /* Модульная сетка от пропорций объектов.
+     Модуль u; гаттер 2u; поля 4u; нижний ряд 14u.
+     Рамка — квадрат 76u (= 14 + 29 + 29 + 2 гаттера), фольга 59.2u × 92u (её родная пропорция 832:1294).
+     Холст 145.2u × 100u вписывается в экран целиком, без прокрутки. */
   :root{
-    --cols:12; --rows:8;
-    --u:min(calc(100vw/160), calc(100vh/100)); /* 1u ≈ 1/160 ширины экрана 16:10 */
-    --gap:calc(var(--u)*2);
-    --pad:calc(var(--u)*4);
+    --W:145.2; --H:100;
+    --u:min(calc(100vw / var(--W)), calc(100vh / var(--H)));
+    --g:calc(var(--u)*2);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%;overflow:hidden;background:#fff}
-  body{display:grid;place-items:center;font-family:"Courier New",monospace}
+  body{display:grid;place-items:center;font-family:"Courier New",Courier,monospace;color:#1d1d1d}
   .page{
-    width:calc(var(--u)*160); height:calc(var(--u)*100);
-    padding:var(--pad);
-    display:grid;
-    grid-template-columns:repeat(var(--cols),1fr);
-    grid-template-rows:repeat(var(--rows),1fr);
-    gap:var(--gap);
+    width:calc(var(--u)*var(--W)); height:calc(var(--u)*var(--H));
+    padding:calc(var(--u)*4);
+    display:grid; gap:var(--g);
+    grid-template-columns:calc(var(--u)*14) calc(var(--u)*29) calc(var(--u)*29) calc(var(--u)*59.2);
+    grid-template-rows:calc(var(--u)*76) calc(var(--u)*14);
   }
-  .cell{position:relative;border-radius:calc(var(--u)*1.5);overflow:hidden;
-        display:grid;place-items:center;background:#f3f5f2;outline:1px dashed #c9d3c6;
-        color:#7c8a78;font-size:calc(var(--u)*1.8);text-align:center}
-  .cell img{width:100%;height:100%;object-fit:contain;display:block}
-  .glass   {grid-column:1 / 7;  grid-row:1 / 7}
-  .avatar  {grid-column:1 / 3;  grid-row:7 / 9;background:#a8d5a1;outline:none}
-  .avatar canvas{height:100%;aspect-ratio:1;width:auto;max-width:100%;object-fit:contain;cursor:grab;touch-action:none;filter:blur(calc(var(--u)*0.2))}
+  .cell{position:relative;overflow:hidden;border-radius:calc(var(--u)*1.2)}
+  .cell > img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+  .glass   {grid-column:1 / 4; grid-row:1}
+  .avatar  {grid-column:1;     grid-row:2; background:#a8d5a1; display:grid; place-items:center}
+  .manifest{grid-column:2;     grid-row:2}
+  .hands   {grid-column:3;     grid-row:2; background:#a8d5a1}
+  .hands > img{inset:calc(var(--u)*1.5);width:calc(100% - var(--u)*3);height:calc(100% - var(--u)*3)}
+  .foil    {grid-column:4;     grid-row:1 / 3; border-radius:calc(var(--u)*2)}
+
+  .avatar canvas{width:100%;height:100%;cursor:grab;touch-action:none;filter:blur(calc(var(--u)*0.15))}
   .avatar canvas:active{cursor:grabbing}
-  .manifest{grid-column:3 / 5;  grid-row:7 / 9}
-  .hands   {grid-column:5 / 7;  grid-row:7 / 9}
-  .foil    {grid-column:7 / 13; grid-row:1 / 9}
-  .filled{background:none;outline:none}
-  .foil img{object-position:right center}
-  .hands{background:#a8d5a1;outline:none;padding:calc(var(--u)*1.5)}
-  .manifest{background:#fff;outline:none;border:calc(var(--u)*.25) solid #1d1d1d;border-radius:calc(var(--u)*.6);
-            display:grid;grid-template-columns:1fr auto;align-items:stretch;color:#1d1d1d;text-decoration:none;padding:0}
-  .manifest .t{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:calc(var(--u)*1)}
-  .manifest b{font-size:calc(var(--u)*3);letter-spacing:.12em;font-weight:700}
-  .manifest small{font-size:calc(var(--u)*1.2);letter-spacing:.14em;text-transform:uppercase}
-  .manifest .d{display:grid;place-items:center;border-left:calc(var(--u)*.25) solid #1d1d1d;padding:0 calc(var(--u)*1.5)}
-  .manifest svg{width:calc(var(--u)*3.2);height:auto}
+
+  .manifest{display:grid;grid-template-columns:1fr calc(var(--u)*8);background:#fff;text-decoration:none;color:inherit;
+            border:calc(var(--u)*.25) solid currentColor;border-radius:calc(var(--u)*.8)}
+  .manifest .t{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:calc(var(--u)*1.2)}
+  .manifest b{font-size:calc(var(--u)*3);letter-spacing:.1em;font-weight:700;line-height:1}
+  .manifest small{font-size:calc(var(--u)*1.1);letter-spacing:.12em;text-transform:uppercase;line-height:1}
+  .manifest .d{display:grid;place-items:center;border-left:calc(var(--u)*.25) solid currentColor}
+  .manifest svg{width:calc(var(--u)*3.4)}
   .manifest:hover{background:#f1f7ef}
-  /* Показать сетку: добавь ?grid к адресу */
-  body.show-grid .page{background:
-     repeating-linear-gradient(90deg,rgba(255,0,80,.06) 0 calc((100% - 11*var(--gap))/12), transparent 0 calc((100% - 11*var(--gap))/12 + var(--gap)));
-     background-origin:content-box;background-clip:content-box}
-  @media (orientation:portrait){
-    html,body{overflow:auto}
-  }
+
+  body.show-grid .cell{outline:1px solid rgba(255,0,80,.6)}
+  body.show-grid .page{outline:1px dashed rgba(255,0,80,.4)}
 </style>
 </head>
 <body>
 <main class="page">
-  <div class="cell glass filled"><img src="glass.webp" alt="Стеклянная рамка с розами"></div>
+  <div class="cell glass"><img src="glass.webp" alt="Стеклянная рамка с розами"></div>
   <div class="cell avatar"><canvas id="c" aria-label="Человечек в стеклянном шарике: следит за курсором, шар можно крутить"></canvas></div>
   <a class="cell manifest" href="#" title="Скачать манифест"><span class="t"><b>МАНИФЕСТ</b><small>форма № 1 · скачать</small></span><span class="d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v12M6.5 9.5 12 15l5.5-5.5M4 20h16"/></svg></span></a>
   <div class="cell hands"><img src="hands.webp" alt="Рукопожатие"></div>
-  <div class="cell foil filled"><img src="foil.webp" alt="Живи Андр — художник-оформитель эпохи квантовых машин"></div>
+  <div class="cell foil"><img src="foil.webp" alt="Живи Андр — художник-оформитель эпохи квантовых машин"></div>
 </main>
 <script>if(location.search.includes('grid'))document.body.classList.add('show-grid')</script>
 <script src="ball.js"></script>
