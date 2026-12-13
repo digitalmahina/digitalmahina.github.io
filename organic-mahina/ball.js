@@ -16,6 +16,7 @@ uniform float uScale;
 uniform mat3 uM, uF, uHM, uBMX;
 uniform vec3 uHead, uBody, uLf;
 uniform vec4 uSpk[18];
+uniform vec3 uEye;   // pupils x, y (-1..1) and how open the lids are (0..1)
 const float W = 320.0, H = 320.0, R = 130.0, CX = 160.0, CY = 160.0, IOR = 1.18;
 const vec3 HEAD_RAD = vec3(0.42, 0.37, 0.41), BODY_RAD = vec3(1.06, 1.04, 0.95);
 
@@ -35,6 +36,36 @@ float nearEll(vec3 o, vec3 d, vec3 C, mat3 A, vec3 r, float tmax) {
   vec3 p, q; ellLocal(o, d, C, A, r, p, q);
   float t = clamp(-dot(p, q) / dot(q, q), 0.0, tmax);
   return (length(p + q * t) - 1.0) * r.y;
+}
+
+// two big round eyes on the face, like a little screen creature
+float gEye = 0.0;   // where the eye whites are: the liquid veils them less
+vec3 eyes(vec3 hl, vec3 c, float dif) {
+  float front = smoothstep(0.12, 0.4, hl.z);
+  if (front <= 0.0) return c;
+  float open = max(uEye.z, 0.04);
+  for (int k = 0; k < 2; k++) {
+    float sd = k == 0 ? -1.0 : 1.0;
+    vec2 e = vec2(hl.x - sd * 0.235, hl.y + 0.02);
+    vec2 er = vec2(0.195, 0.265 * open);
+    float d = length(e / er);
+    float w = fwidth(d) * 1.2 + 0.02;
+    float ring = 1.0 - smoothstep(1.16, 1.16 + w, d);
+    float inside = 1.0 - smoothstep(1.0 - w, 1.0, d);
+    if (ring <= 0.0) continue;
+    vec3 ew = vec3(241.0, 247.0, 239.0) * (0.92 + 0.08 * dif);
+    vec2 pc = uEye.xy * vec2(0.08, 0.1) + vec2(0.0, 0.02);
+    float pd = length((e - pc) / vec2(0.104, 0.127));
+    float pw = fwidth(pd) * 1.2 + 0.02;
+    vec3 eye = mix(ew, vec3(29.0, 29.0, 29.0), 1.0 - smoothstep(1.0 - pw, 1.0, pd));
+    float gs = length((e - pc - vec2(-0.038, -0.045)) / 0.031);
+    eye = mix(eye, vec3(255.0, 206.0, 222.0), (1.0 - smoothstep(0.8, 1.0, gs)) * 0.9);   // a rosy glint, the site's accent
+    eye = mix(eye, ew * 0.78, smoothstep(0.55, 1.0, -e.y / er.y) * 0.35);   // the upper lid's soft shade
+    c = mix(c, vec3(29.0, 29.0, 29.0), ring * front * 0.6);   // softer outline
+    c = mix(c, eye, inside * front);
+    gEye = max(gEye, inside * front);
+  }
+  return c;
 }
 
 void main() {
@@ -84,7 +115,8 @@ void main() {
     c = base * (amb + (1.0 - amb) * dif);
     if (what == 1) c = mix(c, vec3(33.0, 33.0, 33.0), clamp((0.35 - dif) / 0.3, 0.0, 1.0) * 0.95);
     if (what == 1) c = mix(c * faceK, vec3(40.0, 40.0, 40.0), chinK);
-    c = mix(c, vec3(122.0, 186.0, 116.0), 1.0 - exp(-best * 0.25));   // liquid between us and him
+    if (what == 1) c = eyes(((q - uHead) * uHM) / HEAD_RAD, c, dif);
+    c = mix(c, vec3(122.0, 186.0, 116.0), (1.0 - exp(-best * 0.25)) * (1.0 - 0.7 * gEye));   // liquid between us and him
   }
   // the glass: specks that turn with the ball, a highlight, a light shell, darker bottom
   vec3 ob = P * uM;
@@ -118,7 +150,7 @@ function initGL() {
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
   const u = n => gl.getUniformLocation(pr, n);
-  GLU = { scale: u('uScale'), M: u('uM'), F: u('uF'), HM: u('uHM'), BMX: u('uBMX'), head: u('uHead'), body: u('uBody'), lf: u('uLf'), spk: u('uSpk') };
+  GLU = { scale: u('uScale'), M: u('uM'), F: u('uF'), HM: u('uHM'), BMX: u('uBMX'), head: u('uHead'), body: u('uBody'), lf: u('uLf'), spk: u('uSpk'), eye: u('uEye') };
   gl.uniform1f(GLU.scale, dpr);
   gl.uniform4fv(GLU.spk, new Float32Array(SPK.flat()));
   gl.viewport(0, 0, cv.width, cv.height);
@@ -127,7 +159,7 @@ function drawGL() {
   const f = F;
   gl.uniformMatrix3fv(GLU.M, true, M); gl.uniformMatrix3fv(GLU.F, true, f);
   gl.uniformMatrix3fv(GLU.HM, true, HM); gl.uniformMatrix3fv(GLU.BMX, true, BMX);
-  gl.uniform3fv(GLU.head, HEAD); gl.uniform3fv(GLU.body, BODY);
+  gl.uniform3fv(GLU.eye, [EYX.x, EYY.x, LID]); gl.uniform3fv(GLU.head, HEAD); gl.uniform3fv(GLU.body, BODY);
   gl.uniform3fv(GLU.lf, [f[0]*LV[0]+f[3]*LV[1]+f[6]*LV[2], f[1]*LV[0]+f[4]*LV[1]+f[7]*LV[2], f[2]*LV[0]+f[5]*LV[1]+f[8]*LV[2]]);
   gl.drawArrays(gl.TRIANGLES, 0, 3);
 }
@@ -150,6 +182,10 @@ let HEAD = [0, -0.26, 0], HM = [1,0,0,0,1,0,0,0,1], BODY = BODY0.slice(), BM = [
 let look = null, tNow = 0;
 const HIST = [];                     // he reacts a moment after the cursor moves
 let still = 0, lastLook = null, cock = 0, nextCock = 0;
+// eyes: the pupils dart ahead of the head, the lids blink now and then
+const EYX = dof(0.3, 0.5), EYY = dof(0.3, 0.5);
+let LID = 1, blinkAt = 1.5, blinkT = -1, dbl = false, sacX = 0, sacY = 0, nextSac = 0;
+let idle = 0, glanceT = -1, glanced = false, rawY = 0, rawP = 0;
 // springy degrees of freedom: lean side, lean forward, head yaw, pitch, roll
 const LR = dof(0.02, 0.78), LP = dof(0.02, 0.78), HY = dof(0.03, 0.8), HP = dof(0.03, 0.8), HRL = dof(0.025, 0.78);   // calm, nearly without overshoot
 let LV = [0.05, -1, 0.3]; { const l = Math.hypot(...LV); LV = LV.map(v => v / l); }
@@ -267,6 +303,29 @@ function bodySdf(p) {
   return Math.min(a, b) - h * h * k * 0.25;
 }
 const clamp = v => v < 0 ? 0 : v > 255 ? 255 : v;
+const sstep = (e0, e1, x) => { const u = Math.max(0, Math.min(1, (x-e0)/(e1-e0))); return u*u*(3-2*u); };
+let gEye = 0;   // where the eye whites are: the liquid veils them less
+function eyesCPU(hl, c, dif) {
+  const front = sstep(0.12, 0.4, hl[2]); if (front <= 0) return c;
+  const open = Math.max(LID, 0.04), w = 0.06;
+  for (const sd of [-1, 1]) {
+    const ex = hl[0] - sd * 0.235, ey = hl[1] + 0.02, ry = 0.265 * open;
+    const d = Math.hypot(ex / 0.195, ey / ry);
+    const ring = 1 - sstep(1.16, 1.16 + w, d), inside = 1 - sstep(1 - w, 1, d);
+    if (ring <= 0) continue;
+    const kw = 0.92 + 0.08 * dif; let eye = [241*kw, 247*kw, 239*kw];
+    const pcx = EYX.x * 0.08, pcy = EYY.x * 0.1 + 0.02;
+    const pin = 1 - sstep(1 - w, 1, Math.hypot((ex - pcx) / 0.104, (ey - pcy) / 0.127));
+    eye = eye.map(v => v + (29 - v) * pin);
+    const gk = (1 - sstep(0.8, 1, Math.hypot(ex - pcx + 0.038, ey - pcy + 0.045) / 0.031)) * 0.9;
+    const GL = [255, 206, 222]; eye = eye.map((v, i) => v + (GL[i] - v) * gk);
+    const lid = sstep(0.55, 1, -ey / ry) * 0.35; eye = eye.map(v => v * (1 - lid * 0.22));
+    c = c.map(v => v + (29 - v) * ring * front * 0.6);
+    c = c.map((v, i) => v + (eye[i] - v) * inside * front);
+    gEye = Math.max(gEye, inside * front);
+  }
+  return c;
+}
 
 function draw() {
   if (gl) return drawGL();
@@ -335,8 +394,10 @@ function draw() {
         { const kk = amb + (1 - amb) * dif; c = [base[0]*kk, base[1]*kk, base[2]*kk]; }
         if (what === 1) { const dk = Math.max(0, Math.min(1, (0.35 - dif) / 0.3)) * 0.95; c = [c[0] + (33-c[0])*dk, c[1] + (33-c[1])*dk, c[2] + (33-c[2])*dk]; }
         if (what === 1) { c = [c[0]*faceK, c[1]*faceK, c[2]*faceK]; c = [c[0] + (40-c[0])*chinK, c[1] + (40-c[1])*chinK, c[2] + (40-c[2])*chinK]; }
+        gEye = 0;
+        if (what === 1) c = eyesCPU([0,1,2].map(i => mtv(HM, [q[0]-HEAD[0], q[1]-HEAD[1], q[2]-HEAD[2]])[i] / HEAD_RAD[i]), c, dif);
         // a little blue from the liquid between us and him
-        const fog = 1 - Math.exp(-best * 0.25);
+        const fog = (1 - Math.exp(-best * 0.25)) * (1 - 0.7 * gEye);
         c = [c[0] + (122 - c[0])*fog, c[1] + (186 - c[1])*fog, c[2] + (116 - c[2])*fog];
       }
       // the glass itself: specks that turn with the ball, a soft highlight, darker rim
@@ -372,8 +433,8 @@ function stepHead() {
     const Tv = [seen[0], seen[1], 1.7], Tf = mtv(F, Tv);
     const dx = Tf[0]-NECK0[0], dy = Tf[1]-NECK0[1], dz = Tf[2]-NECK0[2], hz = Math.hypot(dx, dz);
     const near = Math.max(0, 1 - Math.hypot(seen[0], seen[1]) / 1.6);
-    HY.g = clampA(Math.atan2(dx, dz) * 0.9, 0.85);
-    const pg = Math.atan2(-dy, hz) * 0.9;
+    rawY = Math.atan2(dx, dz); HY.g = clampA(rawY * 0.9, 0.85);
+    rawP = Math.atan2(-dy, hz); const pg = rawP * 0.9;
     HP.g = pg > 0 ? Math.min(pg, 0.8) : Math.max(pg, -0.35);   // he mostly looks up: a big range upward, a small one down
     // the body helps a little: leans toward what interests him, forward when it's close
     LR.g = clampA(dx * 0.14, 0.16);
@@ -393,6 +454,26 @@ function stepHead() {
     lastLook = null; cock = 0;
   }
   [LR, LP, HY, HP, HRL].forEach(spring);
+  // pupils: where the head still has to turn, the eyes are already there
+  const moving = seen && still === 0;
+  idle = moving || drag ? 0 : idle + 1/60;
+  if (tNow > nextSac) { sacX = (Math.random()*2-1) * (seen ? 0.15 : 0.6); sacY = (Math.random()*2-1) * (seen ? 0.1 : 0.4); nextSac = tNow + 0.8 + Math.random() * 2.2; }
+  let gx, gy;
+  if (seen) { gx = (rawY - HY.x) * 1.8 + sacX; gy = -(rawP - HP.x) * 1.8 + sacY; }
+  else { gx = sacX; gy = sacY - 0.2; }
+  // after a quiet while he steals one glance toward the manifest, then looks back
+  if (idle > 7 && !glanced) { glanceT = 0; glanced = true; }
+  if (idle === 0) glanced = false;
+  if (glanceT >= 0) { glanceT += 1/60; if (glanceT < 1.4) { gx = 1; gy = 0.35; } else glanceT = -1; }
+  EYX.g = clampA(gx, 1); EYY.g = clampA(gy, 1);
+  spring(EYX); spring(EYY);
+  // blinks: every few seconds, sometimes twice; also when you grab the ball
+  if (blinkT < 0 && tNow > blinkAt) blinkT = 0;
+  if (blinkT >= 0) {
+    blinkT += 1/60;
+    LID = blinkT < 0.07 ? 1 - blinkT / 0.07 : blinkT < 0.1 ? 0 : Math.min(1, (blinkT - 0.1) / 0.13);
+    if (blinkT > 0.23) { blinkT = -1; LID = 1; if (!dbl && Math.random() < 0.2) { dbl = true; blinkAt = tNow + 0.12; } else { dbl = false; blinkAt = tNow + 2.5 + Math.random() * 3.5; } }
+  }
   // pose: lean from the hips, then turn the head on the neck
   const Rb = mul(rotMat([0,0,1], LR.x), rotMat([1,0,0], LP.x));
   const breath = Math.sin(tNow * 1.6) * 0.012;
@@ -443,7 +524,7 @@ function frame(now) {
   if (glOK) requestAnimationFrame(frame);
 }
 
-cv.addEventListener('pointerdown', e => { drag = true; px = e.clientX; py = e.clientY; omega = 0; lastMove = performance.now(); cv.setPointerCapture(e.pointerId); });
+cv.addEventListener('pointerdown', e => { if (blinkT < 0) blinkT = 0; drag = true; px = e.clientX; py = e.clientY; omega = 0; lastMove = performance.now(); cv.setPointerCapture(e.pointerId); });
 const toView = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left - CX*r.width/W) / (R*r.width/W), (e.clientY - r.top - CY*r.height/H) / (R*r.height/H)]; };
 document.addEventListener('pointerleave', () => { look = null; });
 window.addEventListener('blur', () => { look = null; });
