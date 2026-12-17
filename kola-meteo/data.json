@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T09:39Z",
+ "generated": "2026-12-17T16:29Z",
  "metar": [
   {
    "icao": "EFIV",
@@ -7,53 +7,17 @@
    "place": "Финляндия",
    "lat": 68.607,
    "lon": 27.405,
-   "cat": "IFR",
-   "wdir": 40,
-   "wspd": 2,
-   "wgst": null,
-   "vis": 2000,
-   "ceil": 3000,
-   "temp": -6,
-   "dew": -7,
-   "qnh": 996,
-   "time": "09:20Z",
-   "raw": "METAR EFIV 170920Z AUTO 04004KT 2000 -SN OVC030 M06/M07 Q0996"
-  },
-  {
-   "icao": "ENKR",
-   "name": "Киркенес",
-   "place": "Норвегия",
-   "lat": 69.725,
-   "lon": 29.898,
    "cat": "MVFR",
-   "wdir": 110,
-   "wspd": 4,
+   "wdir": 260,
+   "wspd": 1,
    "wgst": null,
    "vis": 9999,
-   "ceil": 1500,
-   "temp": -7,
-   "dew": -8,
+   "ceil": 1100,
+   "temp": -5,
+   "dew": -6,
    "qnh": 998,
-   "time": "09:20Z",
-   "raw": "METAR ENKR 170920Z 11008KT 9999 FEW008 SCT012 BKN015 M07/M08 Q0998 RMK WIND 731FT 12011KT"
-  },
-  {
-   "icao": "ULMM",
-   "name": "Мурманск",
-   "place": "Мурмаши",
-   "lat": 68.781,
-   "lon": 32.749,
-   "cat": "MVFR",
-   "wdir": 0,
-   "wspd": 0,
-   "wgst": null,
-   "vis": 9999,
-   "ceil": 2400,
-   "temp": -11,
-   "dew": -12,
-   "qnh": 999,
-   "time": "09:30Z",
-   "raw": "METAR ULMM 170930Z 00000MPS 9999 -SHSN BKN024CB M11/M12 Q0999 R31/490141 NOSIG RMK QFE742"
+   "time": "16:20Z",
+   "raw": "METAR EFIV 171620Z AUTO 26002KT 9999 OVC011 M05/M06 Q0998"
   },
   {
    "icao": "EFKS",
@@ -61,17 +25,53 @@
    "place": "Финляндия",
    "lat": 65.992,
    "lon": 29.236,
-   "cat": "VFR",
-   "wdir": 80,
-   "wspd": 2,
+   "cat": "MVFR",
+   "wdir": 360,
+   "wspd": 1,
    "wgst": null,
    "vis": 9999,
-   "ceil": 3200,
-   "temp": -4,
-   "dew": -5,
-   "qnh": 995,
-   "time": "09:20Z",
-   "raw": "METAR EFKS 170920Z AUTO 08003KT 030V110 9999 SCT003 OVC032 M04/M05 Q0995"
+   "ceil": 1900,
+   "temp": -7,
+   "dew": -8,
+   "qnh": 997,
+   "time": "16:20Z",
+   "raw": "METAR EFKS 171620Z AUTO 36001KT 9999 BKN019 OVC031 M07/M08 Q0997"
+  },
+  {
+   "icao": "ENKR",
+   "name": "Киркенес",
+   "place": "Норвегия",
+   "lat": 69.725,
+   "lon": 29.898,
+   "cat": "VFR",
+   "wdir": 120,
+   "wspd": 5,
+   "wgst": null,
+   "vis": 9999,
+   "ceil": 4000,
+   "temp": -6,
+   "dew": -8,
+   "qnh": 1000,
+   "time": "16:20Z",
+   "raw": "METAR ENKR 171620Z 12009KT 9999 -SN SCT024 BKN040 M06/M08 Q1000 RMK WIND 731FT 14011KT"
+  },
+  {
+   "icao": "ULMM",
+   "name": "Мурманск",
+   "place": "Мурмаши",
+   "lat": 68.781,
+   "lon": 32.749,
+   "cat": "VFR",
+   "wdir": 0,
+   "wspd": 0,
+   "wgst": null,
+   "vis": 10000,
+   "ceil": 99999,
+   "temp": -13,
+   "dew": -15,
+   "qnh": 1001,
+   "time": "16:00Z",
+   "raw": "METAR ULMM 171600Z 00000MPS CAVOK M13/M15 Q1001 R13/490136 NOSIG RMK QFE744"
   }
  ],
  "synop": [
@@ -80,56 +80,56 @@
    "name": "Вайда-Губа",
    "lat": 69.93,
    "lon": 31.98,
-   "temp": -6.8,
-   "wdir": 130,
-   "wspd": 2,
-   "wgst": 4,
+   "temp": -8.7,
+   "wdir": 150,
+   "wspd": 3,
+   "wgst": 5,
    "vis": 50,
-   "cloud": 800,
-   "press": 1000.5,
-   "phen": "без явлений · 09Z"
+   "cloud": 2600,
+   "press": 1001.6,
+   "phen": "без явлений · 15Z"
   },
   {
    "id": "22004",
    "name": "Никель",
    "lat": 69.4,
    "lon": 30.23,
-   "temp": -6.5,
+   "temp": -6.2,
    "wdir": 20,
    "wspd": 1,
    "wgst": 1,
-   "vis": 17,
+   "vis": 13,
    "cloud": 800,
-   "press": 998.7,
-   "phen": "снег · 09Z"
+   "press": 1000.3,
+   "phen": "ливневый снег · 15Z"
   },
   {
    "id": "22028",
    "name": "Териберка",
    "lat": 69.2,
    "lon": 35.12,
-   "temp": -9.0,
-   "wdir": 150,
+   "temp": -11.3,
+   "wdir": 180,
    "wspd": 2,
    "wgst": 3,
-   "vis": 18,
-   "cloud": 800,
-   "press": 1001.7,
-   "phen": "без явлений · 09Z"
+   "vis": 17,
+   "cloud": 2600,
+   "press": 1002.7,
+   "phen": "без явлений · 15Z"
   },
   {
    "id": "22101",
    "name": "Янискоски",
    "lat": 68.97,
    "lon": 28.78,
-   "temp": -6.0,
-   "wdir": 60,
+   "temp": -5.7,
+   "wdir": 70,
    "wspd": 1,
    "wgst": 1,
    "vis": 4.0,
    "cloud": 800,
-   "press": 998.5,
-   "phen": "снег · 09Z"
+   "press": 999.9,
+   "phen": "снег · 15Z"
   },
   {
    "id": "22106",
@@ -142,78 +142,78 @@
    "wgst": 0,
    "vis": 10,
    "cloud": 800,
-   "press": 999.8,
-   "phen": "ливневый снег · 09Z"
+   "press": 1001.0,
+   "phen": "ливневый снег · 15Z"
   },
   {
    "id": "22113",
    "name": "Мурманск",
    "lat": 68.97,
    "lon": 33.05,
-   "temp": -6.4,
+   "temp": -9.6,
    "wdir": 0,
    "wspd": 0,
    "wgst": 1,
    "vis": 5.0,
    "cloud": 800,
-   "press": 1000.3,
-   "phen": "дымка · 09Z"
+   "press": 1001.7,
+   "phen": "дымка · 15Z"
   },
   {
    "id": "22127",
    "name": "Ловозеро",
    "lat": 68.0,
    "lon": 35.03,
-   "temp": -6.8,
+   "temp": -11.9,
    "wdir": 0,
-   "wspd": 0,
+   "wspd": 1,
    "wgst": 1,
-   "vis": 20,
-   "cloud": 800,
-   "press": 1000.2,
-   "phen": "без явлений · 09Z"
+   "vis": 4.0,
+   "cloud": 250,
+   "press": 1001.9,
+   "phen": "дымка · 15Z"
   },
   {
    "id": "22212",
    "name": "Мончегорск",
    "lat": 67.95,
    "lon": 32.92,
-   "temp": -7.9,
+   "temp": -7.3,
    "wdir": 0,
    "wspd": 0,
    "wgst": 0,
    "vis": 4.0,
-   "cloud": 1750,
-   "press": 999.8,
-   "phen": "снег · 09Z"
+   "cloud": 1250,
+   "press": 1000.8,
+   "phen": "снег · 15Z"
   },
   {
    "id": "22213",
    "name": "Апатиты",
    "lat": 67.55,
    "lon": 33.33,
-   "temp": -7.0,
-   "wdir": 20,
-   "wspd": 1,
-   "wgst": 2,
-   "vis": 10,
-   "cloud": 800,
-   "press": 999.4,
-   "phen": "ливневый снег · 09Z"
+   "temp": -7.4,
+   "wdir": 0,
+   "wspd": 0,
+   "wgst": 1,
+   "vis": 4.0,
+   "cloud": 450,
+   "press": 1000.6,
+   "phen": "ливневый снег · 15Z"
   },
   {
    "id": "22217",
    "name": "Кандалакша",
    "lat": 67.15,
    "lon": 32.35,
-   "temp": -6.0,
-   "wdir": 10,
+   "temp": -4.7,
+   "wdir": 20,
    "wspd": 1,
    "wgst": 3,
    "vis": 20,
-   "cloud": 800,
-   "press": 998.8,
-   "phen": "без явлений · 09Z"
+   "cloud": 450,
+   "press": 1000.0,
+   "phen": "снег · 15Z"
   },
   {
    "id": "22235",
@@ -221,90 +221,90 @@
    "lat": 67.35,
    "lon": 37.05,
    "temp": -7.1,
-   "wdir": 70,
+   "wdir": 60,
    "wspd": 2,
    "wgst": 4,
    "vis": 20,
    "cloud": 450,
-   "press": 1000.1,
-   "phen": "без явлений · 09Z"
+   "press": 1000.3,
+   "phen": "без явлений · 15Z"
   },
   {
    "id": "22249",
    "name": "Каневка",
    "lat": 67.13,
    "lon": 39.67,
-   "temp": -6.6,
-   "wdir": 90,
-   "wspd": 2,
-   "wgst": 5,
-   "vis": 8,
+   "temp": -7.1,
+   "wdir": 50,
+   "wspd": 1,
+   "wgst": 3,
+   "vis": 15,
    "cloud": 450,
-   "press": 1000.8,
-   "phen": "ливневый снег · 09Z"
+   "press": 1000.4,
+   "phen": "ливневый снег · 15Z"
   },
   {
    "id": "22312",
    "name": "Ковда",
    "lat": 66.7,
    "lon": 32.87,
-   "temp": -4.1,
-   "wdir": 60,
+   "temp": -4.6,
+   "wdir": 40,
    "wspd": 2,
-   "wgst": 4,
+   "wgst": 5,
    "vis": 20,
    "cloud": 800,
-   "press": 998.1,
-   "phen": "без явлений · 09Z"
+   "press": 999.6,
+   "phen": "без явлений · 15Z"
   },
   {
    "id": "22324",
    "name": "Умба",
    "lat": 66.68,
    "lon": 34.35,
-   "temp": -4.9,
+   "temp": -5.8,
    "wdir": 10,
    "wspd": 2,
    "wgst": 4,
    "vis": 20,
    "cloud": 800,
-   "press": 998.3,
-   "phen": "осадки в последний час · 09Z"
+   "press": 999.1,
+   "phen": "ливневый снег · 15Z"
   },
   {
    "id": "22334",
    "name": "Кашкаранцы",
    "lat": 66.35,
    "lon": 36.03,
-   "temp": -3.0,
-   "wdir": 40,
-   "wspd": 4,
-   "wgst": 5,
-   "vis": 10,
+   "temp": -4.6,
+   "wdir": 10,
+   "wspd": 5,
+   "wgst": 7,
+   "vis": 13,
    "cloud": 30,
-   "press": 997.4,
-   "phen": "без явлений · 09Z"
+   "press": 997.2,
+   "phen": "без явлений · 15Z"
   },
   {
    "id": "22349",
    "name": "Пялица",
    "lat": 66.18,
    "lon": 39.53,
-   "temp": -1.5,
-   "wdir": 180,
-   "wspd": 9,
-   "wgst": 10,
+   "temp": -2.9,
+   "wdir": 110,
+   "wspd": 4,
+   "wgst": 5,
    "vis": 4.0,
    "cloud": 450,
-   "press": 998.6,
-   "phen": "ливневый снег · 09Z"
+   "press": 998.2,
+   "phen": "ливневый снег · 15Z"
   }
  ],
  "taf": {
-  "EFIV": "TAF EFIV 170838Z 1709/1718 04003KT 8000 -SN BKN040 TEMPO 1709/1718 2500 BKN008",
-  "EFKS": "TAF EFKS 170838Z 1709/1718 07004KT 9999 -SN BKN008 TEMPO 1709/1718 3000 BKN004",
-  "ENKR": "TAF ENKR 170800Z 1709/1718 11009KT 9999 FEW004 BKN020 PROB40 TEMPO 1709/1718 -FZDZ TEMPO 1709/1718 4500 -SN BKN014",
-  "ULMM": "TAF ULMM 170802Z 1709/1809 12003MPS 6000 SCT030 TEMPO 1709/1718 3000 -SHSN BKN007 BKN020CB TEMPO 1800/1809 0300 FZFG VV001"
+  "ENKR": "TAF ENKR 171400Z 1715/1724 12006KT 9999 -SN BKN018 PROB30 TEMPO 1715/1721 -FZDZ TEMPO 1715/1721 4500 -SN BKN008",
+  "ULMM": "TAF ULMM 171402Z 1715/1815 12003MPS 6000 SCT030 TEMPO 1806/1815 0300 FZFG VV001",
+  "EFIV": "TAF EFIV 171438Z 1715/1718 VRB01KT 9999 BKN012 TEMPO 1715/1718 4000 -SN BKN008",
+  "EFKS": "TAF EFKS 171438Z 1715/1718 VRB02KT 9999 BKN030 TEMPO 1715/1718 6000 -SN BKN012"
  },
  "sigmet": [
   {
@@ -312,77 +312,105 @@
    "name": "ULLL SANKT-PETERBURG",
    "hazard": "ICE",
    "qual": "SEV",
-   "from": 1797498000,
-   "to": 1797508800,
+   "from": 1797519600,
+   "to": 1797530400,
    "base": 0,
    "top": 10000,
    "coords": [
     [
-     63.115,
-     31.287
+     58.903,
+     45.092
     ],
     [
-     63.11,
-     31.29
+     59.53,
+     45.45
     ],
     [
-     62.92,
-     31.59
+     59.66,
+     45.672
     ],
     [
-     62.769,
-     31.466
+     60.067,
+     45.983
     ],
     [
-     60.65,
-     32.567
+     60.345,
+     48.618
     ],
     [
-     62.633,
-     46.267
+     60.35,
+     48.66
     ],
     [
-     65.25,
-     50.367
+     60.349,
+     48.662
     ],
     [
-     66.55,
-     46.05
+     60.35,
+     48.667
     ],
     [
-     68.283,
-     46.75
+     62.5,
+     46.1
     ],
     [
-     68.683,
-     43.417
+     65,
+     50.333
     ],
     [
-     66.7,
-     42.5
+     66.617,
+     45.917
     ],
     [
-     65.633,
-     37.533
+     65.983,
+     36.633
     ],
     [
-     66.017,
-     36.25
+     65.083,
+     35.083
     ],
     [
-     66.433,
-     29.933
+     61.333,
+     37.283
     ],
     [
-     64.117,
-     30.767
+     60.483,
+     35.117
     ],
     [
-     63.115,
-     31.287
+     58.617,
+     35.817
+    ],
+    [
+     58.631,
+     36.586
+    ],
+    [
+     58.69,
+     38.07
+    ],
+    [
+     58.78,
+     40.45
+    ],
+    [
+     58.75,
+     42.81
+    ],
+    [
+     58.752,
+     43.281
+    ],
+    [
+     58.783,
+     45
+    ],
+    [
+     58.903,
+     45.092
     ]
    ],
-   "raw": "WSRS31 RUSP 170824\nULLL SIGMET 9 VALID 170900/171200 ULLI-\nULLL SANKT-PETERBURG FIR SEV ICE (FZRA) FCST WI N6841 E04325 - N6817\nE04645 - N6633 E04603 - N6515 E05022 - N6238 E04616 - N6039 E03234 -\nN6407 E03046 - N6626 E02956 - N6601 E03615 - N6538 E03732 - N6642\nE04230 - N6841 E04325 SFC/FL100 MOV E 20KMH NC="
+   "raw": "WSRS31 RUSP 171421\nULLL SIGMET 13 VALID 171500/171800 ULLI-\nULLL SANKT-PETERBURG FIR SEV ICE (FZRA) FCST WI N6637 E04555 - N6500\nE05020 - N6230 E04606 - N6021 E04840 - N6004 E04559 - N5847 E04500 -\nN5837 E03549 - N6029 E03507 - N6120 E03717 - N6505 E03505 - N6559\nE03638 - N6637 E04555 SFC/FL100 MOV E 20KMH NC="
   }
  ]
 }
